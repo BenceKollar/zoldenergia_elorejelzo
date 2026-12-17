@@ -97,7 +97,6 @@ def render_app():
         st.warning("Még nincs elég valós adat az AI modellek betanításához.")
         return
 
-    # Predikciók legenerálása a teljes adatbázisra (mindkét oldalhoz kell)
     df["ai_solar_mw"] = solar_model.predict(
         df[["temperature_2m", "shortwave_radiation"]].fillna(0)
     )
