@@ -34,7 +34,6 @@ def train_solar_model():
     print(f"Modell sikeresen betanítva!")
     print(f"Átlagos hiba (MAE) a teszt adatokon: {mae:.2f} MW")
 
-    # Példa predikció egy beképzelt tiszta, napos nyári délre (25°C, 0% felhő, 12. óra, június)
     summer_peak = pd.DataFrame([[25.0, 10.0, 5.0, 800.0, 12, 6]], columns=['temperature_2m', 'cloud_cover', 'wind_speed_10m', 'shortwave_radiation', 'hour', 'month'])
     print(f"\n[Teszt] Várható termelés verőfényes délben: {model.predict(summer_peak)[0]:.2f} MW")
 
